@@ -38,7 +38,7 @@ vidground/
 
 ## Installation
 ```bash
-git clone https://github.com/TODO/vidground.git
+git clone https://github.com/reacher-z/vidground.git
 cd vidground
 pip install -e .
 ```
@@ -71,15 +71,16 @@ See [`eval/README.md`](eval/README.md).
 | **+ VidGround filter** | 69.1% | **+6.2** | TODO | TODO |
 
 ## Citation
-If you find this work useful, please cite:
+If you find this work useful, please cite the public preprint below. GitHub also renders the same preferred citation from [`CITATION.cff`](CITATION.cff).
 ```bibtex
-@article{zhang2025vidground,
+@article{zhang2026vidground,
   title   = {Watch Before You Answer: Learning from Visually Grounded Post-Training},
   author  = {Zhang, Yuxuan and Hwang, EunJeong and Zhang, Huaisong and Du, Penghui
              and Jia, Yiming and Jiang, Dongfu and He, Xuan and Zhang, Shenhui
              and Nie, Ping and West, Peter and Allen, Kelsey R.},
   journal = {arXiv preprint arXiv:2604.05117},
-  year    = {2026}
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2604.05117}
 }
 ```
 

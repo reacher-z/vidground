@@ -18,7 +18,7 @@ dependencies = [
 
 [project.urls]
 "Project Page" = "http://vidground.etuagi.com"
-"Source"       = "https://github.com/TODO/vidground"
+"Source"       = "https://github.com/reacher-z/vidground"
 
 [tool.setuptools.packages.find]
 where = ["src"]
