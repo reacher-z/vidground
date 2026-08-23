@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vidground"
-version = "0.0.1"
+version = "0.1.0"
 description = "VidGround: filtering visually grounded questions for VLM post-training."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -13,12 +13,21 @@ authors = [
     { name = "Yuxuan Zhang et al." },
 ]
 dependencies = [
-    # TODO: pin actual deps (transformers, torch, etc.)
 ]
+
+[project.scripts]
+vidground-filter = "vidground.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
 
 [project.urls]
 "Project Page" = "http://vidground.etuagi.com"
-"Source"       = "https://github.com/TODO/vidground"
+"Source"       = "https://github.com/reacher-z/vidground"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

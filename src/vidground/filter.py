@@ -1,33 +1,48 @@
-"""Filter a QA dataset down to visually grounded examples.
-
-Implements the core VidGround filtering idea (paper, Sec. 3 / 4):
-a question is *visually grounded* if a strong text-only LLM, given only the
-question (and options), cannot reliably answer it. Questions that the LLM
-solves without seeing the video are removed.
-"""
-
+"""Model-agnostic filtering primitives for visually grounded QA data."""
 from __future__ import annotations
-
 from dataclasses import dataclass
-from typing import Iterable
+from typing import Any, Iterable, Mapping, Optional, Protocol, Sequence
 
-
-@dataclass
+@dataclass(frozen=True)
 class Example:
+    """Validated view of a dataset row; unknown fields stay in metadata."""
     id: str
     question: str
-    options: list[str]
+    options: tuple[str, ...]
     answer: str
+    metadata: Mapping[str, Any] = ()
 
+    @classmethod
+    def from_mapping(cls, row: Mapping[str, Any]) -> "Example":
+        try:
+            identifier, question, answer = (str(row[key]).strip() for key in ("id", "question", "answer"))
+        except KeyError as exc:
+            raise ValueError(f"missing required field: {exc.args[0]}") from exc
+        options = row.get("options", ())
+        if isinstance(options, str) or not isinstance(options, Sequence):
+            raise ValueError("options must be an array of strings")
+        if not identifier or not question or not answer:
+            raise ValueError("id, question, and answer must be non-empty")
+        return cls(identifier, question, tuple(str(item) for item in options), answer, dict(row))
 
-def is_visually_grounded(example: Example) -> bool:
-    """Return True if the example requires watching the video.
+    def to_mapping(self) -> Mapping[str, Any]:
+        return dict(self.metadata) if self.metadata else {"id": self.id, "question": self.question, "options": list(self.options), "answer": self.answer}
 
-    TODO: implement the text-only LLM probe described in the paper.
-    """
-    raise NotImplementedError
+class TextOnlyProbe(Protocol):
+    def knows_answer(self, question: str, options: Sequence[str], answer: str) -> bool: ...
 
+class ConservativeProbe:
+    """Dependency-free baseline. It never claims text alone is sufficient."""
+    def knows_answer(self, question: str, options: Sequence[str], answer: str) -> bool:
+        return False
 
-def filter_dataset(examples: Iterable[Example]) -> list[Example]:
-    """Keep only visually grounded examples."""
-    return [ex for ex in examples if is_visually_grounded(ex)]
+class AnswerMentionProbe:
+    """Cheap deterministic smoke-test probe, not a paper-quality model probe."""
+    def knows_answer(self, question: str, options: Sequence[str], answer: str) -> bool:
+        return answer.casefold() in f"{question} {' '.join(options)}".casefold()
+
+def is_visually_grounded(example: Example, probe: Optional[TextOnlyProbe] = None) -> bool:
+    return not (probe or ConservativeProbe()).knows_answer(example.question, example.options, example.answer)
+
+def filter_dataset(examples: Iterable[Example], probe: Optional[TextOnlyProbe] = None) -> list[Example]:
+    return [example for example in examples if is_visually_grounded(example, probe)]

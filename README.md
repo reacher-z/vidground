@@ -40,7 +40,7 @@ vidground/
 ```bash
 git clone https://github.com/TODO/vidground.git
 cd vidground
-pip install -e .
+pip install -e '.[dev]'
 ```
 
 ## Quick start
@@ -52,12 +52,23 @@ See [`data/README.md`](data/README.md) for dataset download and formatting instr
 ```bash
 python scripts/filter_visually_grounded.py \
     --input  data/raw/your_dataset.jsonl \
-    --output data/filtered/your_dataset.vidground.jsonl
+    --output data/filtered/your_dataset.vidground.jsonl \
+    --overwrite
 ```
+
+The shipped baseline is intentionally conservative and keeps records. For
+paper reproduction, inject an LLM-backed `TextOnlyProbe`; the package does not
+silently download a model or pretend that a heuristic is the paper probe.
 
 ### 3. RL post-training
 ```bash
+DATA=data/filtered/train.vidground.jsonl \
+TRAIN_SCRIPT=path/to/train.py \
+EXTRA_ARGS='--model your-model --epochs 1' \
 bash scripts/run_rl_posttrain.sh
+
+# Check the exact command without launching training.
+DRY_RUN=1 bash scripts/run_rl_posttrain.sh
 ```
 
 ### 4. Evaluation
