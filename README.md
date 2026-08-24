@@ -43,6 +43,12 @@ cd vidground
 pip install -e '.[dev]'
 ```
 
+Once published, install the release with:
+
+```bash
+pip install vidground
+```
+
 ## Quick start
 
 ### 1. Prepare data
