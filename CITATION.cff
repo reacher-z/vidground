@@ -1,0 +1,59 @@
+cff-version: 1.2.0
+message: "If you use VidGround or its accompanying materials, please cite the public preprint below."
+title: "VidGround"
+type: software
+version: "0.1.1"
+date-released: 2026-09-10
+license: MIT
+repository-code: "https://github.com/reacher-z/vidground"
+authors:
+  - family-names: Zhang
+    given-names: Yuxuan
+  - family-names: Hwang
+    given-names: EunJeong
+  - family-names: Zhang
+    given-names: Huaisong
+  - family-names: Du
+    given-names: Penghui
+  - family-names: Jia
+    given-names: Yiming
+  - family-names: Jiang
+    given-names: Dongfu
+  - family-names: He
+    given-names: Xuan
+  - family-names: Zhang
+    given-names: Shenhui
+  - family-names: Nie
+    given-names: Ping
+  - family-names: West
+    given-names: Peter
+  - family-names: Allen
+    given-names: "Kelsey R."
+preferred-citation:
+  type: article
+  title: "Watch Before You Answer: Learning from Visually Grounded Post-Training"
+  authors:
+    - family-names: Zhang
+      given-names: Yuxuan
+    - family-names: Hwang
+      given-names: EunJeong
+    - family-names: Zhang
+      given-names: Huaisong
+    - family-names: Du
+      given-names: Penghui
+    - family-names: Jia
+      given-names: Yiming
+    - family-names: Jiang
+      given-names: Dongfu
+    - family-names: He
+      given-names: Xuan
+    - family-names: Zhang
+      given-names: Shenhui
+    - family-names: Nie
+      given-names: Ping
+    - family-names: West
+      given-names: Peter
+    - family-names: Allen
+      given-names: "Kelsey R."
+  year: 2026
+  url: "https://arxiv.org/abs/2604.05117"

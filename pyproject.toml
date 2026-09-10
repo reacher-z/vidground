@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vidground"
-version = "0.1.0"
+version = "0.1.1"
 description = "VidGround: filtering visually grounded questions for VLM post-training."
 readme = "README.md"
 license = "MIT"
@@ -20,15 +20,19 @@ dependencies = [
 vidground-filter = "vidground.cli:main"
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["build>=1.2", "pytest>=8", "ruff>=0.6", "twine>=5.1"]
 
 [project.urls]
-"Project Page" = "http://vidground.etuagi.com"
+"Project Page" = "https://vidground.etuagi.com"
 "Source"       = "https://github.com/reacher-z/vidground"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
 
 [tool.setuptools.packages.find]
 where = ["src"]

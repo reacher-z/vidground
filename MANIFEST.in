@@ -1,0 +1,9 @@
+include CHANGELOG.md
+include CITATION.cff
+include LICENSE
+include README.md
+include citation.bib
+recursive-include data README.md
+recursive-include eval README.md
+recursive-include scripts *.py *.sh
+recursive-include tests *.py
