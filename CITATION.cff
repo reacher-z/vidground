@@ -5,7 +5,15 @@ type: software
 version: "0.1.1"
 date-released: 2026-09-10
 license: MIT
+url: "https://vidground.etuagi.com/"
 repository-code: "https://github.com/reacher-z/vidground"
+keywords:
+  - video-understanding
+  - vision-language-models
+  - post-training
+  - visual-grounding
+  - data-filtering
+  - rlhf
 authors:
   - family-names: Zhang
     given-names: Yuxuan
@@ -56,4 +64,6 @@ preferred-citation:
     - family-names: Allen
       given-names: "Kelsey R."
   year: 2026
+  journal: "arXiv preprint arXiv:2604.05117"
+  doi: "10.48550/arXiv.2604.05117"
   url: "https://arxiv.org/abs/2604.05117"
