@@ -22,8 +22,28 @@ vidground-filter = "vidground.cli:main"
 [project.optional-dependencies]
 dev = ["build>=1.2", "pytest>=8", "ruff>=0.6", "twine>=5.1"]
 
+keywords = [
+    "video-understanding",
+    "vision-language-models",
+    "post-training",
+    "visual-grounding",
+    "data-filtering",
+    "rlhf",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
 [project.urls]
+"Homepage" = "https://vidground.etuagi.com"
 "Project Page" = "https://vidground.etuagi.com"
+"Repository" = "https://github.com/reacher-z/vidground"
+"Paper" = "https://arxiv.org/abs/2604.05117"
+"Issues" = "https://github.com/reacher-z/vidground/issues"
 "Source"       = "https://github.com/reacher-z/vidground"
 
 [tool.pytest.ini_options]
