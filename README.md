@@ -69,10 +69,15 @@ For a reproducible source installation (Python 3.9+ and Git required):
 python -m pip install "git+https://github.com/reacher-z/vidground.git@7ae3b2fec65eb7d5d2a6a0c20b5b6b255d4efdc3"
 ```
 
-This pinned revision declares version 0.1.1 and was installed successfully in a
-fresh environment. On September 15, 2026, the PyPI project endpoint returned
-404 and `pip install vidground==0.1.1` was unavailable. Use the source command
-above; the GitHub version tag does not by itself establish PyPI availability.
+For Python 3.9+ without Git, install the wheel from
+[VidGround v0.1.1 on GitHub Releases](https://github.com/reacher-z/vidground/releases/tag/v0.1.1):
+
+```bash
+python -m pip install https://github.com/reacher-z/vidground/releases/download/v0.1.1/vidground-0.1.1-py3-none-any.whl
+vidground-filter --help
+```
+
+The release also provides the source distribution and SHA-256 checksums.
 
 For a small runnable introduction, see the
 [probe-log mini-lab](https://yuxuan.world/research/papers/vid-filter/probe-lab/).
