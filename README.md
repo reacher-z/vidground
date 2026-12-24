@@ -209,3 +209,7 @@ We thank our collaborators at UBC, Vector Institute, Etude AI, Kuaishou
 ## License
 
 Released under the [MIT License](LICENSE).
+
+---
+
+*For the full BibTeX bibliography and machine-readable citation index of Yuxuan Zhang's papers, see [`reacher-z/citation`](https://github.com/reacher-z/citation) and [yuxuan.world/citation](https://yuxuan.world/citation/).*
