@@ -85,6 +85,19 @@ It includes four handwritten fixtures, answer-format and Unicode checks, and
 a missing-coverage failure check. It does not run a model, process video, or
 reproduce the paper's metrics.
 
+## For video QA dataset curators
+
+What happens if the same prediction is logged in two formats? Try this paired check with the [probe-log mini-lab](https://yuxuan.world/research/papers/vid-filter/probe-lab/) or the quick start below. Use one prediction per run and keep the answer key fixed.
+
+| Answer key | Text-only prediction | Expected filter decision |
+| --- | --- | --- |
+| `B` | `B` | Drop the example |
+| `B` | `The answer is B.` | Retain the example |
+
+The second run keeps a question even though the prediction conveys the correct choice. Inspect a sample of retained answers for formatting mismatches before estimating how often a model needs video. A guess can also match the key by chance.
+
+**数据检查** · 用同一道题分别测试选项字母和完整句子。如果筛选结果改变，先统一答案格式，再比较两批数据的保留率。
+
 ## Quick Start
 
 ### 1. Prepare the input data
